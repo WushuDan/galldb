@@ -1,0 +1,36 @@
+[package]
+name = "gall-cloud"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[features]
+cloud-core = ["tokio", "dashmap"]
+s3 = ["cloud-core", "aws-sdk-s3", "aws-config"]
+dynamodb = ["cloud-core", "aws-sdk-dynamodb", "aws-config"]
+azure-blob = ["cloud-core", "azure_storage_blobs", "azure_storage", "futures"]
+azure-table = ["cloud-core", "azure_data_tables", "azure_storage", "serde_json", "futures"]
+aws = ["s3", "dynamodb"]
+azure = ["azure-blob", "azure-table"]
+all = ["aws", "azure"]
+
+[dependencies]
+gall = { path = "../gall", version = "0.1.0" }
+futures = { version = "0.3", optional = true }
+dashmap = { workspace = true, optional = true }
+
+# optional
+tokio = { workspace = true, optional = true }
+aws-sdk-s3 = { workspace = true, optional = true }
+aws-sdk-dynamodb = { workspace = true, optional = true }
+aws-config = { workspace = true, optional = true }
+azure_storage_blobs = { workspace = true, optional = true }
+azure_storage = { workspace = true, optional = true }
+azure_data_tables = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+serde.workspace = true
+dashmap.workspace = true

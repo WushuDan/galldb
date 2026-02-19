@@ -1,0 +1,73 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/gall",
+  "crates/gall-macros",
+  "crates/gall-cli",
+  "crates/gall-rdbms",
+  "crates/gall-cloud",
+  "crates/gall-datalake",
+  "crates/gall-canopy",
+  "crates/gall-bench",
+]
+
+[workspace.package]
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+repository = "https://example.invalid/gall"
+rust-version = "1.75"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+thiserror = "1"
+tracing = "0.1"
+dashmap = "5"
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+
+# compression
+flate2 = "1"
+brotli = "8"
+
+# encryption
+aes-gcm = "0.10"
+argon2 = "0.5"
+rand = "0.8"
+
+# git
+git2 = "0.19"
+
+# rdbms
+rusqlite = { version = "0.31", features = ["bundled"] }
+sqlx = { version = "0.8", features = ["runtime-tokio"] }
+tiberius = { version = "0.12", default-features = false, features = ["tds73", "rustls"] }
+bb8 = "0.8"
+bb8-tiberius = "0.15"
+
+# http sync
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+
+# cloud
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "net", "macros", "signal"] }
+axum = { version = "0.8", features = ["ws"] }
+tower-http = { version = "0.6", features = ["cors"] }
+aws-sdk-s3 = "1"
+aws-sdk-dynamodb = "1"
+aws-config = { version = "1", features = ["behavior-version-latest"] }
+azure_storage_blobs = "0.21"
+azure_storage = "0.21"
+azure_data_tables = "0.21"
+
+# datalake
+parquet = "54"
+arrow = { version = "54", default-features = false, features = ["ipc"] }
+
+tower = "0.5"
+
+# dev
+tempfile = "3"
+clap = { version = "4", features = ["derive"] }
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1"

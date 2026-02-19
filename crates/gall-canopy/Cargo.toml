@@ -1,0 +1,24 @@
+[package]
+name = "gall-canopy"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gall = { path = "../gall", version = "0.1.0" }
+axum.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+dashmap.workspace = true
+parking_lot.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tower.workspace = true
+
+[features]
+discovery = ["gall/discovery"]

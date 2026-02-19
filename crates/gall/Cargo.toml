@@ -1,0 +1,48 @@
+[package]
+name = "gall"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+observability = []
+compression = ["flate2"]
+brotli-compression = ["brotli"]
+encryption = ["aes-gcm", "argon2", "rand"]
+git = ["git2"]
+http-sync = ["reqwest"]
+discovery = []
+async = ["tokio"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+dashmap.workspace = true
+parking_lot.workspace = true
+crossbeam-channel.workspace = true
+lru = "0.12"
+
+gall-macros = { path = "../gall-macros", version = "0.1.0" }
+
+# optional
+flate2 = { workspace = true, optional = true }
+aes-gcm = { workspace = true, optional = true }
+argon2 = { workspace = true, optional = true }
+rand = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true }
+git2 = { workspace = true, optional = true }
+brotli = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+
+[[example]]
+name = "encrypted_store"
+required-features = ["compression", "encryption"]
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true
+gall-rdbms = { path = "../gall-rdbms", version = "0.1.0", features = ["sqlite"] }

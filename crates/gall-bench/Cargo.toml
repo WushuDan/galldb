@@ -1,0 +1,28 @@
+[package]
+name = "gall-bench"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[[bench]]
+name = "core_benchmarks"
+harness = false
+
+[[bench]]
+name = "query_benchmarks"
+harness = false
+
+[[bench]]
+name = "sync_benchmarks"
+harness = false
+
+[[bench]]
+name = "concurrency_benchmarks"
+harness = false
+
+[dependencies]
+gall = { path = "../gall", version = "0.1.0" }
+criterion.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true

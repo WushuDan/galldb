@@ -1,0 +1,29 @@
+[package]
+name = "gall-rdbms"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["sqlite"]
+sqlite = ["rusqlite"]
+postgres = ["sqlx/postgres", "sqlx/runtime-tokio", "tokio"]
+mysql = ["sqlx/mysql", "sqlx/runtime-tokio", "tokio"]
+mssql = ["tiberius", "bb8", "bb8-tiberius", "tokio"]
+
+[dependencies]
+gall = { path = "../gall", version = "0.1.0" }
+parking_lot.workspace = true
+serde.workspace = true
+
+# optional
+rusqlite = { workspace = true, optional = true }
+sqlx = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+tiberius = { workspace = true, optional = true }
+bb8 = { workspace = true, optional = true }
+bb8-tiberius = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+serde.workspace = true
